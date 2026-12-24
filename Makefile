@@ -1,5 +1,5 @@
 GO             ?= go
-NPM            ?= npm
+PNPM            ?= pnpm
 SQLITE         ?= sqlite3
 WORKER_DIR     ?= worker
 MIGRATIONS_DIR ?= $(WORKER_DIR)/migrations
@@ -7,7 +7,7 @@ SCRATCH_DB     ?= /tmp/mxhook-schema-check.db
 TEST_LOG       ?= /tmp/mxhook-test.log
 GO_PKGS        ?= ./...
 COVER_PROFILE  ?= coverage.out
-NPM_CI_FLAGS   ?=
+PNPM_INSTALL_FLAGS ?=
 
 .DEFAULT_GOAL := help
 
@@ -83,26 +83,26 @@ test-postgres: ## Run Go tests with Postgres integration enabled (needs TEST_DAT
 
 .PHONY: worker-deps
 worker-deps: ## Install worker dependencies (typecheck/lint fake-pass without them)
-	cd $(WORKER_DIR) && $(NPM) ci $(NPM_CI_FLAGS)
+	cd $(WORKER_DIR) && $(PNPM) install --frozen-lockfile $(PNPM_INSTALL_FLAGS)
 
 .PHONY: worker-typecheck
 worker-typecheck: ## Type-check the worker
-	cd $(WORKER_DIR) && $(NPM) run typecheck
+	cd $(WORKER_DIR) && $(PNPM) run typecheck
 
 .PHONY: worker-lint
 worker-lint: ## Lint the worker
-	cd $(WORKER_DIR) && $(NPM) run lint
+	cd $(WORKER_DIR) && $(PNPM) run lint
 
 .PHONY: worker-dry-run
 worker-dry-run: ## Bundle the worker without deploying
-	cd $(WORKER_DIR) && $(NPM) exec wrangler -- deploy --dry-run
+	cd $(WORKER_DIR) && $(PNPM) exec wrangler deploy --dry-run
 
 .PHONY: worker-check
 worker-check: worker-typecheck worker-lint ## Type-check and lint the worker
 
 .PHONY: worker-dev
 worker-dev: ## Run the worker locally
-	cd $(WORKER_DIR) && $(NPM) run dev
+	cd $(WORKER_DIR) && $(PNPM) run dev
 
 # ---- Schema ------------------------------------------------------------
 

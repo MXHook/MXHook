@@ -108,7 +108,7 @@ silently covered nothing — a failure mode this repository has hit before.
 ### Worker and schema
 
 ```bash
-make worker-deps      # npm ci; typecheck and lint fake-pass without it
+make worker-deps      # pnpm install --frozen-lockfile; typecheck and lint fake-pass without it
 make worker-typecheck
 make worker-lint
 make worker-check     # both of the above
