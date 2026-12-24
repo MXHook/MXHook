@@ -97,8 +97,8 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
         with:
-          install_args: node
-      - run: mise exec -- make worker-deps worker-check worker-dry-run NPM_CI_FLAGS=--ignore-scripts
+          install_args: node pnpm
+      - run: mise exec -- make worker-deps worker-check worker-dry-run PNPM_INSTALL_FLAGS=--ignore-scripts
       # Advisory only: new upstream advisories must not fail unrelated PRs.
-      - run: mise exec -- npm --prefix worker audit --audit-level=high
+      - run: mise exec -- pnpm --dir worker audit --audit-level high
         continue-on-error: true

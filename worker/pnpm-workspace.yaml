@@ -1,0 +1,5 @@
+# Dependency build scripts: true runs them, false skips them.
+allowBuilds:
+  "esbuild": false
+  "fsevents": false
+  "workerd": false
