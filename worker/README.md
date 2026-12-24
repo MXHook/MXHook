@@ -63,12 +63,12 @@ There is no KV namespace. `EMAIL_QUEUE` is a producer binding on the
 
 ```bash
 cd worker
-npm install
-npm run typecheck     # tsc --noEmit
-npm run lint          # eslint src
-npm run dev           # wrangler dev
-npm run db:migrate    # wrangler d1 migrations apply mxhook
-npm run deploy        # wrangler deploy
+pnpm install
+pnpm run typecheck     # tsc --noEmit
+pnpm run lint          # eslint src
+pnpm run dev           # wrangler dev
+pnpm run db:migrate    # wrangler d1 migrations apply mxhook
+pnpm run deploy        # wrangler deploy
 ```
 
 Those five are the only scripts defined in `package.json`; there is no test
